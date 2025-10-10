@@ -100,12 +100,12 @@ export function PricingPage() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <Link to="/booking">
-                <Button size="lg" variant="secondary">
+                <Button size="lg" className="bg-white text-blue-700 hover:bg-gray-100 font-semibold">
                   Get Cost Estimate
                 </Button>
               </Link>
               <Link to="/contact">
-                <Button size="lg" variant="outline">
+                <Button size="lg" className="border-2 border-white bg-transparent text-white hover:bg-white hover:text-blue-700 font-semibold">
                   Insurance Questions?
                 </Button>
               </Link>

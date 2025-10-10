@@ -32,10 +32,10 @@ export function AboutPage() {
                 <span className="text-blue-100">{practitioner.rating}/5 ({practitioner.reviewCount} reviews)</span>
               </div>
               <div className="flex flex-col sm:flex-row gap-4">
-                <Button size="lg" variant="secondary">
+                <Button size="lg" className="bg-white text-blue-700 hover:bg-gray-100 font-semibold">
                   Book Consultation
                 </Button>
-                <Button size="lg" variant="outline">
+                <Button size="lg" className="border-2 border-white bg-transparent text-white hover:bg-white hover:text-blue-700 font-semibold">
                   Download CV
                 </Button>
               </div>
@@ -292,10 +292,10 @@ export function AboutPage() {
               Dr. Rajesh Reddy is ready to provide you with expert care and personalized treatment.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button size="lg" variant="secondary">
+              <Button size="lg" className="bg-white text-blue-700 hover:bg-gray-100 font-semibold">
                 Book Appointment
               </Button>
-              <Button size="lg" variant="outline">
+              <Button size="lg" className="border-2 border-white bg-transparent text-white hover:bg-white hover:text-blue-700 font-semibold">
                 Call +91-9381794243
               </Button>
             </div>
