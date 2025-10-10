@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '../components/ui/Button';
 import { Card, CardHeader, CardTitle, CardContent, CardFooter } from '../components/ui/Card';
@@ -29,6 +29,14 @@ export function HomePage() {
       title: "Welcoming Environment"
     }
   ];
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setActiveImageIndex((prev) => (prev + 1) % facilityImages.length);
+    }, 3000);
+
+    return () => clearInterval(timer);
+  }, []);
 
   const handleImageClick = () => {
     setActiveImageIndex((prev) => (prev + 1) % facilityImages.length);
@@ -138,58 +146,56 @@ export function HomePage() {
               </div>
             </div>
 
-            {/* Right Content - Facility Photos Ribbon */}
+            {/* Right Content - Large Facility Image Slider */}
             <div className="relative">
-              <div className="relative">
-                {/* Ribbon Effect - Tilted Photos Stack */}
-                <div className="relative h-[500px] cursor-pointer" onClick={handleImageClick}>
-                  {/* Photo 1 */}
-                  <div className="absolute top-0 left-0 right-12 transform -rotate-3 hover:rotate-0 transition-all duration-500 hover:z-30 hover:scale-105">
-                    <div className="bg-white rounded-2xl p-3 shadow-2xl">
-                      <Image
-                        src={facilityImages[activeImageIndex].src}
-                        alt={facilityImages[activeImageIndex].alt}
-                        className="aspect-video rounded-xl object-cover w-full"
-                      />
-                      <p className="text-sm font-semibold text-gray-900 mt-2 text-center">{facilityImages[activeImageIndex].title}</p>
-                    </div>
+              <div className="relative group cursor-pointer" onClick={handleImageClick}>
+                {/* Main Image Display */}
+                <div className="relative rounded-3xl overflow-hidden shadow-2xl">
+                  {/* Image with fade transition */}
+                  <div className="relative aspect-[4/3]">
+                    {facilityImages.map((image, index) => (
+                      <div
+                        key={index}
+                        className={`absolute inset-0 transition-opacity duration-700 ${
+                          index === activeImageIndex ? 'opacity-100' : 'opacity-0'
+                        }`}
+                      >
+                        <Image
+                          src={image.src}
+                          alt={image.alt}
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                    ))}
                   </div>
 
-                  {/* Photo 2 */}
-                  <div className="absolute top-24 left-8 right-4 transform rotate-2 hover:rotate-0 transition-all duration-500 hover:z-30 hover:scale-105">
-                    <div className="bg-white rounded-2xl p-3 shadow-2xl">
-                      <Image
-                        src={facilityImages[(activeImageIndex + 1) % facilityImages.length].src}
-                        alt={facilityImages[(activeImageIndex + 1) % facilityImages.length].alt}
-                        className="aspect-video rounded-xl object-cover w-full"
-                      />
-                      <p className="text-sm font-semibold text-gray-900 mt-2 text-center">{facilityImages[(activeImageIndex + 1) % facilityImages.length].title}</p>
-                    </div>
+                  {/* Overlay gradient */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+
+                  {/* Image Title Overlay */}
+                  <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
+                    <h3 className="text-2xl font-bold mb-2">{facilityImages[activeImageIndex].title}</h3>
+                    <p className="text-sm text-white/90">Citizens Hospital, Nallagandla</p>
                   </div>
 
-                  {/* Photo 3 */}
-                  <div className="absolute top-48 left-0 right-12 transform -rotate-2 hover:rotate-0 transition-all duration-500 hover:z-30 hover:scale-105">
-                    <div className="bg-white rounded-2xl p-3 shadow-2xl">
-                      <Image
-                        src={facilityImages[(activeImageIndex + 2) % facilityImages.length].src}
-                        alt={facilityImages[(activeImageIndex + 2) % facilityImages.length].alt}
-                        className="aspect-video rounded-xl object-cover w-full"
-                      />
-                      <p className="text-sm font-semibold text-gray-900 mt-2 text-center">{facilityImages[(activeImageIndex + 2) % facilityImages.length].title}</p>
-                    </div>
+                  {/* Click indicator */}
+                  <div className="absolute top-4 right-4 bg-white/20 backdrop-blur-sm rounded-full p-3 group-hover:bg-white/30 transition-colors">
+                    <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                    </svg>
                   </div>
                 </div>
 
-                {/* Badge with Click Indicator */}
-                <div className="absolute -bottom-4 left-1/2 transform -translate-x-1/2">
-                  <div className="bg-gradient-to-br from-green-500 to-green-700 text-white px-6 py-3 rounded-xl shadow-xl hover:scale-105 transition-transform cursor-pointer" onClick={handleImageClick}>
-                    <div className="text-sm font-bold text-center">Citizens Hospital, Nallagandla</div>
-                    <div className="text-xs text-center text-green-100 mt-1">Click to view more</div>
-                  </div>
+                {/* Progress bar */}
+                <div className="absolute bottom-0 left-0 right-0 h-1 bg-gray-300/30 rounded-b-3xl overflow-hidden">
+                  <div
+                    className="h-full bg-green-500 transition-all duration-300"
+                    style={{ width: `${((activeImageIndex + 1) / facilityImages.length) * 100}%` }}
+                  ></div>
                 </div>
 
                 {/* Dots Indicator */}
-                <div className="absolute -bottom-16 left-1/2 transform -translate-x-1/2 flex gap-2">
+                <div className="absolute -bottom-8 left-1/2 transform -translate-x-1/2 flex gap-2">
                   {facilityImages.map((_, index) => (
                     <button
                       key={index}
@@ -197,14 +203,19 @@ export function HomePage() {
                         e.stopPropagation();
                         setActiveImageIndex(index);
                       }}
-                      className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${
+                      className={`h-2 rounded-full transition-all duration-300 ${
                         index === activeImageIndex
                           ? 'bg-green-600 w-8'
-                          : 'bg-gray-300 hover:bg-gray-400'
+                          : 'bg-gray-300 hover:bg-gray-400 w-2'
                       }`}
-                      aria-label={`View image ${index + 1}`}
+                      aria-label={`View ${index + 1}`}
                     />
                   ))}
+                </div>
+
+                {/* Image counter */}
+                <div className="absolute top-4 left-4 bg-black/50 backdrop-blur-sm text-white px-3 py-1 rounded-full text-sm font-medium">
+                  {activeImageIndex + 1} / {facilityImages.length}
                 </div>
               </div>
             </div>
