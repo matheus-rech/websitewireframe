@@ -88,9 +88,18 @@ export function HomePage() {
         <div className="container mx-auto px-4 relative z-10 py-16">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             {/* Left Content */}
-            <div>
+            <motion.div
+              initial={{ opacity: 0, x: -50 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8, ease: "easeOut" }}
+            >
               {/* Logo */}
-              <div className="mb-8">
+              <motion.div
+                className="mb-8"
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.6, delay: 0.2 }}
+              >
                 <div className="relative inline-block">
                   <Image
                     src={imageAssets.hero.brainCare}
@@ -98,25 +107,50 @@ export function HomePage() {
                     className="w-32 h-32 rounded-2xl object-cover shadow-xl ring-4 ring-white"
                   />
                 </div>
-              </div>
+              </motion.div>
 
-              <h1 className="text-4xl lg:text-5xl font-bold mb-4 leading-tight text-gray-900">
+              <motion.h1
+                className="text-4xl lg:text-5xl font-bold mb-4 leading-tight text-gray-900"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.3 }}
+              >
                 PANCHATATVA HEALTHCARE LLP
-              </h1>
+              </motion.h1>
 
-              <h2 className="text-2xl lg:text-3xl font-semibold mb-6 bg-gradient-to-r from-blue-600 via-green-600 to-blue-700 bg-clip-text text-transparent">
+              <motion.h2
+                className="text-2xl lg:text-3xl font-semibold mb-6 bg-gradient-to-r from-blue-600 via-green-600 to-blue-700 bg-clip-text text-transparent"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.4 }}
+              >
                 Empowering minds, connecting stakeholders
-              </h2>
+              </motion.h2>
 
-              <p className="text-lg mb-6 text-gray-700 leading-relaxed">
+              <motion.p
+                className="text-lg mb-6 text-gray-700 leading-relaxed"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.5 }}
+              >
                 We are a purpose-driven organization dedicated to transforming neurological and mental health care through compassion, collaboration, and innovation.
-              </p>
+              </motion.p>
 
-              <p className="text-base mb-8 text-gray-600 leading-relaxed">
+              <motion.p
+                className="text-base mb-8 text-gray-600 leading-relaxed"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.6 }}
+              >
                 By combining clinical excellence with technology and inclusive outreach, we ensure dignity, access, and holistic support for every individual, everywhere.
-              </p>
+              </motion.p>
 
-              <div className="flex flex-col sm:flex-row gap-4 mb-10">
+              <motion.div
+                className="flex flex-col sm:flex-row gap-4 mb-10"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.7 }}
+              >
                 <Link to="/booking">
                   <Button size="lg" className="w-full sm:w-auto bg-green-600 hover:bg-green-700 text-white font-semibold px-8">
                     <svg className="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
@@ -133,10 +167,15 @@ export function HomePage() {
                     Learn More
                   </Button>
                 </Link>
-              </div>
+              </motion.div>
 
               {/* Quick Stats */}
-              <div className="grid grid-cols-3 gap-4">
+              <motion.div
+                className="grid grid-cols-3 gap-4"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.8 }}
+              >
                 <div className="group">
                   <div className="bg-white rounded-xl p-5 border border-gray-200 hover:border-blue-400 hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
                     <Counter end={1000} suffix="+" className="text-3xl font-bold text-blue-600 mb-1" />
@@ -155,11 +194,16 @@ export function HomePage() {
                     <div className="text-xs text-gray-600 font-medium">Available</div>
                   </div>
                 </div>
-              </div>
-            </div>
+              </motion.div>
+            </motion.div>
 
             {/* Right Content - Large Facility Image Slider */}
-            <div className="relative">
+            <motion.div
+              className="relative"
+              initial={{ opacity: 0, x: 50 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8, ease: "easeOut", delay: 0.3 }}
+            >
               <div className="relative group cursor-pointer" onClick={handleImageClick}>
                 {/* Main Image Display */}
                 <div className="relative rounded-3xl overflow-hidden shadow-2xl">
@@ -230,7 +274,7 @@ export function HomePage() {
                   {activeImageIndex + 1} / {facilityImages.length}
                 </div>
               </div>
-            </div>
+            </motion.div>
           </div>
         </div>
       </section>
@@ -255,8 +299,15 @@ export function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {services.slice(0, 6).map((service) => (
-              <Card key={service.id} variant="elevated" className="h-full transition-transform duration-200 hover:-translate-y-1 hover:shadow-xl">
+            {services.slice(0, 6).map((service, index) => (
+              <motion.div
+                key={service.id}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+              >
+              <Card variant="elevated" className="h-full transition-transform duration-200 hover:-translate-y-1 hover:shadow-xl">
                 <CardHeader>
                   <div className="flex items-start justify-between mb-3">
                     <Badge variant="info" size="sm">
@@ -293,6 +344,7 @@ export function HomePage() {
                   </Button>
                 </CardFooter>
               </Card>
+              </motion.div>
             ))}
           </div>
 
@@ -400,18 +452,33 @@ export function HomePage() {
           </div>
 
           <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
-            <div>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+            >
               <div className="text-2xl font-bold text-accent mb-2">Same Day</div>
               <div className="text-blue-100">Consultation Available</div>
-            </div>
-            <div>
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.2 }}
+            >
               <div className="text-2xl font-bold text-accent mb-2">24/7</div>
               <div className="text-blue-100">Emergency Care</div>
-            </div>
-            <div>
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.3 }}
+            >
               <div className="text-2xl font-bold text-accent mb-2">Insurance</div>
               <div className="text-blue-100">Accepted & Direct Billing</div>
-            </div>
+            </motion.div>
           </div>
         </div>
       </motion.section>

@@ -49,12 +49,25 @@ export function ServicesPage() {
       >
         <div className="container mx-auto px-4">
           {/* Category Filter */}
-          <div className="mb-12">
+          <motion.div
+            className="mb-12"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+          >
             <h2 className="text-2xl font-bold text-gray-900 mb-6 text-center">
               Browse by Specialty
             </h2>
             <div className="flex flex-wrap justify-center gap-3">
-              {categories.map((category) => (
+              {categories.map((category, index) => (
+                <motion.div
+                  key={category}
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.3, delay: index * 0.05 }}
+                >
                 <Button
                   key={category}
                   variant={selectedCategory === category ? 'primary' : 'outline'}
@@ -64,9 +77,10 @@ export function ServicesPage() {
                 >
                   {category}
                 </Button>
+                </motion.div>
               ))}
             </div>
-          </div>
+          </motion.div>
 
           {/* Services Grid */}
           <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-8">

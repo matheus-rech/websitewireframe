@@ -320,8 +320,13 @@ export function PricingPage() {
             <h2 className="text-3xl font-bold mb-8">Flexible Payment Options</h2>
             
             <div className="grid md:grid-cols-3 gap-8">
-              <div>
-                <div className="bg-white p-6 rounded-lg shadow-sm">
+              <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: 0.1 }}
+              >
+                <div className="bg-white p-6 rounded-lg shadow-sm transition-transform duration-200 hover:-translate-y-1 hover:shadow-xl">
                   <div className="w-12 h-12 bg-accent bg-opacity-10 rounded-lg mx-auto mb-4 flex items-center justify-center">
                     <svg className="w-6 h-6 text-accent" fill="currentColor" viewBox="0 0 20 20">
                       <path d="M4 4a2 2 0 00-2 2v1h16V6a2 2 0 00-2-2H4z" />
@@ -331,10 +336,15 @@ export function PricingPage() {
                   <h3 className="text-lg font-semibold mb-2">Insurance & Cashless</h3>
                   <p className="text-gray-600">Direct billing with major insurers. TPA coordination for hassle-free treatment.</p>
                 </div>
-              </div>
+              </motion.div>
 
-              <div>
-                <div className="bg-white p-6 rounded-lg shadow-sm">
+              <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: 0.2 }}
+              >
+                <div className="bg-white p-6 rounded-lg shadow-sm transition-transform duration-200 hover:-translate-y-1 hover:shadow-xl">
                   <div className="w-12 h-12 bg-accent bg-opacity-10 rounded-lg mx-auto mb-4 flex items-center justify-center">
                     <svg className="w-6 h-6 text-accent" fill="currentColor" viewBox="0 0 20 20">
                       <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.736 6.979C9.208 6.193 9.696 6 10 6c.304 0 .792.193 1.264.979a1 1 0 001.715-1.029C12.279 4.784 11.232 4 10 4s-2.279.784-2.979 1.95c-.285.475-.507 1-.67 1.55H6a1 1 0 000 2h.013a9.358 9.358 0 000 1H6a1 1 0 100 2h.351c.163.55.385 1.075.67 1.55C7.721 15.216 8.768 16 10 16s2.279-.784 2.979-1.95a1 1 0 10-1.715-1.029C10.792 13.807 10.304 14 10 14c-.304 0-.792-.193-1.264-.979a4.265 4.265 0 01-.264-.521H10a1 1 0 100-2H8.017a7.36 7.36 0 010-1H10a1 1 0 100-2H8.472c.08-.185.167-.36.264-.521z" clipRule="evenodd" />
@@ -343,10 +353,15 @@ export function PricingPage() {
                   <h3 className="text-lg font-semibold mb-2">EMI & Financing</h3>
                   <p className="text-gray-600">0% EMI options available. Easy financing for major procedures and packages.</p>
                 </div>
-              </div>
+              </motion.div>
 
-              <div>
-                <div className="bg-white p-6 rounded-lg shadow-sm">
+              <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: 0.3 }}
+              >
+                <div className="bg-white p-6 rounded-lg shadow-sm transition-transform duration-200 hover:-translate-y-1 hover:shadow-xl">
                   <div className="w-12 h-12 bg-accent bg-opacity-10 rounded-lg mx-auto mb-4 flex items-center justify-center">
                     <svg className="w-6 h-6 text-accent" fill="currentColor" viewBox="0 0 20 20">
                       <path fillRule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clipRule="evenodd" />
@@ -355,7 +370,7 @@ export function PricingPage() {
                   <h3 className="text-lg font-semibold mb-2">Multiple Payment Methods</h3>
                   <p className="text-gray-600">Cash, cards, UPI, digital wallets, and bank transfers. Whatever works for you.</p>
                 </div>
-              </div>
+              </motion.div>
             </div>
 
             <div className="mt-12">

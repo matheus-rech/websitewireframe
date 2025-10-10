@@ -73,11 +73,11 @@ export function ContactPage() {
               <h2 className="text-3xl font-bold text-gray-900 mb-8">
                 Get in Touch
               </h2>
-              
+
               {/* Quick Contact Cards */}
               <div className="space-y-6 mb-8">
                 {/* Phone */}
-                <Card variant="bordered" className="hover:shadow-lg transition-shadow">
+                <Card variant="bordered" className="hover:shadow-lg transition-shadow hover:-translate-y-1">
                   <CardContent className="pt-6">
                     <div className="flex items-start">
                       <div className="w-12 h-12 bg-primary rounded-lg flex items-center justify-center mr-4">
@@ -95,7 +95,7 @@ export function ContactPage() {
                 </Card>
 
                 {/* Email */}
-                <Card variant="bordered" className="hover:shadow-lg transition-shadow">
+                <Card variant="bordered" className="hover:shadow-lg transition-shadow hover:-translate-y-1">
                   <CardContent className="pt-6">
                     <div className="flex items-start">
                       <div className="w-12 h-12 bg-secondary rounded-lg flex items-center justify-center mr-4">
@@ -114,7 +114,7 @@ export function ContactPage() {
                 </Card>
 
                 {/* Location */}
-                <Card variant="bordered" className="hover:shadow-lg transition-shadow">
+                <Card variant="bordered" className="hover:shadow-lg transition-shadow hover:-translate-y-1">
                   <CardContent className="pt-6">
                     <div className="flex items-start">
                       <div className="w-12 h-12 bg-accent rounded-lg flex items-center justify-center mr-4">
@@ -133,7 +133,7 @@ export function ContactPage() {
                 </Card>
 
                 {/* WhatsApp */}
-                <Card variant="bordered" className="hover:shadow-lg transition-shadow">
+                <Card variant="bordered" className="hover:shadow-lg transition-shadow hover:-translate-y-1">
                   <CardContent className="pt-6">
                     <div className="flex items-start">
                       <div className="w-12 h-12 bg-green-500 rounded-lg flex items-center justify-center mr-4">
@@ -150,7 +150,6 @@ export function ContactPage() {
                   </CardContent>
                 </Card>
               </div>
-
               {/* Office Hours */}
               <Card variant="elevated">
                 <CardHeader>
