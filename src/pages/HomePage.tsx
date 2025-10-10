@@ -29,138 +29,116 @@ export function HomePage() {
       </div>
 
       {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center overflow-hidden">
-        {/* Large Backdrop Image */}
+      <section className="relative min-h-[85vh] flex items-center overflow-hidden bg-gradient-to-br from-slate-50 to-blue-50">
+        {/* Large Backdrop Pattern */}
         <div className="absolute inset-0 z-0">
-          <div className="absolute inset-0 bg-gradient-to-br from-primary/95 via-primary-dark/90 to-blue-900/95 z-10"></div>
-          <Image
-            src={imageAssets.hero.brainCare}
-            alt="Medical Background"
-            className="w-full h-full object-cover opacity-40"
-          />
-
-          {/* Animated Background Elements */}
-          <div className="absolute inset-0 z-20">
-            <div className="absolute top-20 left-10 w-72 h-72 bg-blue-400/10 rounded-full blur-3xl animate-float"></div>
-            <div className="absolute bottom-20 right-10 w-96 h-96 bg-green-400/10 rounded-full blur-3xl animate-float" style={{ animationDelay: '2s' }}></div>
-            <div className="absolute top-1/2 left-1/3 w-64 h-64 bg-accent/10 rounded-full blur-3xl animate-float" style={{ animationDelay: '4s' }}></div>
-          </div>
+          <div className="absolute inset-0" style={{
+            backgroundImage: 'radial-gradient(circle at 1px 1px, rgb(59 130 246 / 0.08) 1px, transparent 0)',
+            backgroundSize: '40px 40px'
+          }}></div>
+          <div className="absolute top-0 right-0 w-1/2 h-1/2 bg-gradient-to-br from-blue-100/40 to-transparent rounded-full blur-3xl"></div>
+          <div className="absolute bottom-0 left-0 w-1/2 h-1/2 bg-gradient-to-tr from-green-100/40 to-transparent rounded-full blur-3xl"></div>
         </div>
 
         {/* Content */}
-        <div className="container mx-auto px-4 relative z-30 py-20">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div className="container mx-auto px-4 relative z-10 py-16">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             {/* Left Content */}
-            <div className="lg:col-span-7 text-white">
-              <div className="animate-slide-up">
-                <Badge variant="outline" className="mb-6 text-white border-white/30 bg-white/10 backdrop-blur-sm hover:bg-white/20 hover:border-white/50 transition-all duration-300">
-                  <span className="flex items-center gap-2">
-                    <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
-                    Specialized Neurological Care
-                  </span>
-                </Badge>
+            <div>
+              <div className="inline-flex items-center gap-2 px-4 py-2 bg-green-50 border border-green-200 rounded-full mb-6 hover:bg-green-100 transition-colors duration-300">
+                <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+                <span className="text-sm font-medium text-green-900">Specialized Neurological Care</span>
               </div>
 
-              <h1 className="text-5xl lg:text-7xl font-bold mb-6 leading-tight animate-slide-up" style={{ animationDelay: '0.1s' }}>
+              <h1 className="text-5xl lg:text-6xl font-bold mb-6 leading-tight text-gray-900">
                 Expert Brain & Spine
-                <span className="block mt-2 text-transparent bg-clip-text bg-gradient-to-r from-accent via-yellow-300 to-orange-400 animate-shimmer">Surgery in Hyderabad</span>
+                <span className="block mt-2 bg-gradient-to-r from-blue-600 via-green-600 to-blue-700 bg-clip-text text-transparent">Surgery in Hyderabad</span>
               </h1>
 
-              <p className="text-xl lg:text-2xl mb-10 text-blue-50 leading-relaxed max-w-2xl animate-slide-up" style={{ animationDelay: '0.2s' }}>
+              <p className="text-xl mb-8 text-gray-700 leading-relaxed">
                 Dr. Rajesh Reddy Sannareddy offers advanced neurosurgical treatments with
-                <span className="font-semibold text-white"> 5000+ successful procedures</span>. From minimally invasive spine surgery to
+                <span className="font-semibold text-gray-900"> 5000+ successful procedures</span>. From minimally invasive spine surgery to
                 emergency stroke care - comprehensive neurological solutions.
               </p>
 
-              <div className="flex flex-col sm:flex-row gap-4 mb-12 animate-slide-up" style={{ animationDelay: '0.3s' }}>
+              <div className="flex flex-col sm:flex-row gap-4 mb-10">
                 <Link to="/booking">
-                  <Button size="xl" variant="secondary" className="group shadow-2xl hover:shadow-accent/50">
-                    <svg className="w-6 h-6 mr-2 transform group-hover:rotate-12 transition-transform" fill="currentColor" viewBox="0 0 20 20">
+                  <Button size="lg" className="w-full sm:w-auto bg-green-600 hover:bg-green-700 text-white font-semibold px-8">
+                    <svg className="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
                       <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
                     </svg>
                     Book Consultation
                   </Button>
                 </Link>
-                <Button size="xl" variant="outline" className="border-2 border-white text-white hover:bg-white hover:text-primary shadow-xl hover:shadow-2xl">
-                  <svg className="w-6 h-6 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                <Button size="lg" variant="outline" className="w-full sm:w-auto border-2 border-gray-900 text-gray-900 hover:bg-gray-900 hover:text-white font-semibold px-8">
+                  <svg className="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
                     <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clipRule="evenodd" />
                   </svg>
                   Emergency: 24/7
                 </Button>
               </div>
 
-              {/* Quick Stats - Enhanced */}
-              <div className="grid grid-cols-3 gap-6 animate-slide-up" style={{ animationDelay: '0.4s' }}>
-                <div className="group cursor-pointer">
-                  <div className="bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/20 hover:bg-white/20 hover:border-white/40 transition-all duration-300 hover:scale-110 hover:-translate-y-2 shadow-lg hover:shadow-2xl">
-                    <div className="text-4xl font-bold text-accent mb-2 group-hover:scale-110 transition-transform">{stats.procedures}</div>
-                    <div className="text-sm text-blue-100 font-medium">Successful Surgeries</div>
+              {/* Quick Stats */}
+              <div className="grid grid-cols-3 gap-4">
+                <div className="group">
+                  <div className="bg-white rounded-xl p-5 border border-gray-200 hover:border-blue-400 hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
+                    <div className="text-3xl font-bold text-blue-600 mb-1">{stats.procedures}</div>
+                    <div className="text-xs text-gray-600 font-medium">Surgeries</div>
                   </div>
                 </div>
-                <div className="group cursor-pointer">
-                  <div className="bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/20 hover:bg-white/20 hover:border-white/40 transition-all duration-300 hover:scale-110 hover:-translate-y-2 shadow-lg hover:shadow-2xl">
-                    <div className="text-4xl font-bold text-accent mb-2 group-hover:scale-110 transition-transform">{stats.successRate}</div>
-                    <div className="text-sm text-blue-100 font-medium">Success Rate</div>
+                <div className="group">
+                  <div className="bg-white rounded-xl p-5 border border-gray-200 hover:border-green-400 hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
+                    <div className="text-3xl font-bold text-green-600 mb-1">{stats.successRate}</div>
+                    <div className="text-xs text-gray-600 font-medium">Success Rate</div>
                   </div>
                 </div>
-                <div className="group cursor-pointer">
-                  <div className="bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/20 hover:bg-white/20 hover:border-white/40 transition-all duration-300 hover:scale-110 hover:-translate-y-2 shadow-lg hover:shadow-2xl">
-                    <div className="text-4xl font-bold text-accent mb-2 group-hover:scale-110 transition-transform">{stats.rating}/5</div>
-                    <div className="text-sm text-blue-100 font-medium">Patient Rating</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Right Content - Hero Image Card */}
-            <div className="lg:col-span-5 relative animate-slide-up" style={{ animationDelay: '0.2s' }}>
-              <div className="relative group perspective-1000">
-                {/* Glowing Border Effect */}
-                <div className="absolute -inset-1 bg-gradient-to-r from-accent via-yellow-400 to-orange-500 rounded-3xl opacity-75 group-hover:opacity-100 blur-xl group-hover:blur-2xl transition-all duration-500 animate-glow"></div>
-
-                {/* Main Image Container */}
-                <div className="relative bg-white/10 backdrop-blur-xl rounded-3xl p-6 border border-white/30 transform group-hover:scale-105 transition-all duration-500 shadow-2xl">
-                  <Image
-                    src={imageAssets.doctor.portrait}
-                    alt="Dr. Rajesh Reddy Sannareddy - Leading Neurosurgeon"
-                    className="aspect-[4/5] rounded-2xl object-cover w-full shadow-2xl"
-                  />
-
-                  {/* Floating Info Card */}
-                  <div className="absolute -bottom-8 -left-8 right-8 bg-white rounded-2xl p-6 shadow-2xl transform group-hover:-translate-y-2 transition-all duration-300 animate-float">
-                    <div className="flex items-center gap-4">
-                      <div className="w-16 h-16 bg-gradient-to-br from-green-400 to-green-600 rounded-2xl flex items-center justify-center shadow-lg flex-shrink-0">
-                        <svg className="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
-                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                        </svg>
-                      </div>
-                      <div className="flex-1">
-                        <p className="text-lg font-bold text-gray-900 mb-1">Available Today</p>
-                        <p className="text-sm text-gray-600">Same-day consultations • 24/7 Emergency</p>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Achievement Badges */}
-                  <div className="absolute -top-4 -right-4 space-y-3">
-                    <div className="bg-gradient-to-br from-blue-500 to-blue-700 text-white px-4 py-2 rounded-xl shadow-lg transform hover:scale-110 transition-transform cursor-pointer animate-float">
-                      <div className="text-xs font-medium">Experience</div>
-                      <div className="text-xl font-bold">{stats.yearsOfExperience}+ Years</div>
-                    </div>
+                <div className="group">
+                  <div className="bg-white rounded-xl p-5 border border-gray-200 hover:border-yellow-400 hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
+                    <div className="text-3xl font-bold text-yellow-600 mb-1">{stats.rating}/5</div>
+                    <div className="text-xs text-gray-600 font-medium">Rating</div>
                   </div>
                 </div>
               </div>
             </div>
-          </div>
-        </div>
 
-        {/* Scroll Indicator */}
-        <div className="absolute bottom-10 left-1/2 transform -translate-x-1/2 z-30 animate-bounce">
-          <div className="flex flex-col items-center gap-2 text-white/60 hover:text-white transition-colors cursor-pointer">
-            <span className="text-sm font-medium">Scroll to explore</span>
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-            </svg>
+            {/* Right Content - Hero Image */}
+            <div className="relative">
+              <div className="relative group">
+                {/* Image Container */}
+                <div className="relative bg-gradient-to-br from-blue-100 to-green-100 rounded-3xl p-1 hover:from-blue-200 hover:to-green-200 transition-all duration-500">
+                  <div className="bg-white rounded-3xl p-6 shadow-xl">
+                    <Image
+                      src={imageAssets.hero.brainCare}
+                      alt="Professional Brain Care - Dr. Rajesh Reddy Neurosurgery"
+                      className="aspect-video rounded-2xl object-cover w-full"
+                    />
+                  </div>
+                </div>
+
+                {/* Floating Card */}
+                <div className="absolute -bottom-6 -left-6 right-6 bg-white rounded-2xl p-5 shadow-2xl border border-gray-100 hover:-translate-y-2 transition-all duration-300">
+                  <div className="flex items-center gap-4">
+                    <div className="w-14 h-14 bg-gradient-to-br from-green-400 to-green-600 rounded-xl flex items-center justify-center shadow-lg flex-shrink-0">
+                      <svg className="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 20 20">
+                        <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                      </svg>
+                    </div>
+                    <div className="flex-1">
+                      <p className="text-base font-bold text-gray-900 mb-0.5">Available Today</p>
+                      <p className="text-sm text-gray-600">Same-day consultations</p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Badge */}
+                <div className="absolute -top-4 -right-4">
+                  <div className="bg-gradient-to-br from-blue-500 to-blue-700 text-white px-5 py-3 rounded-xl shadow-xl hover:scale-105 transition-transform cursor-pointer">
+                    <div className="text-xs font-medium">Experience</div>
+                    <div className="text-xl font-bold">{stats.yearsOfExperience}+ Years</div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
