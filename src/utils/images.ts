@@ -20,9 +20,9 @@ export const imageAssets = {
     emergencyWard: 'https://ik.imagekit.io/uhdpjnabs/panchatatva-healthcare/facility/emergency-ward.jpg' // Generate this
   },
   doctor: {
-    portrait: 'https://ik.imagekit.io/uhdpjnabs/panchatatva-healthcare/doctor/doctor-portrait.jpg',
-    drRajesh: 'https://ik.imagekit.io/uhdpjnabs/panchatatva-healthcare/doctor/Dr_Rajesh.jpg',
-    neurosurgeon: 'https://ik.imagekit.io/uhdpjnabs/panchatatva-healthcare/doctor/neurosurgeon-portrait.jpg' // Generate this
+    portrait: 'https://ik.imagekit.io/uhdpjnabs/panchatatva-healthcare/doctor/Dr_Rajesh.jpg?updatedAt=1760081690102',
+    drRajesh: 'https://ik.imagekit.io/uhdpjnabs/panchatatva-healthcare/doctor/Dr_Rajesh.jpg?updatedAt=1760081690102',
+    neurosurgeon: 'https://ik.imagekit.io/uhdpjnabs/panchatatva-healthcare/doctor/Dr_Rajesh.jpg?updatedAt=1760081690102'
   }
 };
 
