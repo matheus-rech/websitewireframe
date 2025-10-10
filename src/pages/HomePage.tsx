@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '../components/ui/Button';
 import { Card, CardHeader, CardTitle, CardContent, CardFooter } from '../components/ui/Card';
@@ -10,6 +10,30 @@ import { services, programs, practitioner, testimonials, stats, contactInfo } fr
 import { imageAssets } from '../utils/images';
 
 export function HomePage() {
+  const [activeImageIndex, setActiveImageIndex] = useState(0);
+
+  const facilityImages = [
+    {
+      src: imageAssets.facility.exterior,
+      alt: "Panchatatva Healthcare Facility",
+      title: "Modern Healthcare Facility"
+    },
+    {
+      src: imageAssets.facility.operatingRoom,
+      alt: "Advanced Operating Room",
+      title: "State-of-the-Art Equipment"
+    },
+    {
+      src: imageAssets.facility.reception,
+      alt: "Comfortable Reception Area",
+      title: "Welcoming Environment"
+    }
+  ];
+
+  const handleImageClick = () => {
+    setActiveImageIndex((prev) => (prev + 1) % facilityImages.length);
+  };
+
   return (
     <div>
       <StructuredData type="organization" data={{}} />
@@ -118,16 +142,16 @@ export function HomePage() {
             <div className="relative">
               <div className="relative">
                 {/* Ribbon Effect - Tilted Photos Stack */}
-                <div className="relative h-[500px]">
+                <div className="relative h-[500px] cursor-pointer" onClick={handleImageClick}>
                   {/* Photo 1 */}
                   <div className="absolute top-0 left-0 right-12 transform -rotate-3 hover:rotate-0 transition-all duration-500 hover:z-30 hover:scale-105">
                     <div className="bg-white rounded-2xl p-3 shadow-2xl">
                       <Image
-                        src={imageAssets.facility.exterior}
-                        alt="Panchatatva Healthcare Facility"
+                        src={facilityImages[activeImageIndex].src}
+                        alt={facilityImages[activeImageIndex].alt}
                         className="aspect-video rounded-xl object-cover w-full"
                       />
-                      <p className="text-sm font-semibold text-gray-900 mt-2 text-center">Modern Healthcare Facility</p>
+                      <p className="text-sm font-semibold text-gray-900 mt-2 text-center">{facilityImages[activeImageIndex].title}</p>
                     </div>
                   </div>
 
@@ -135,11 +159,11 @@ export function HomePage() {
                   <div className="absolute top-24 left-8 right-4 transform rotate-2 hover:rotate-0 transition-all duration-500 hover:z-30 hover:scale-105">
                     <div className="bg-white rounded-2xl p-3 shadow-2xl">
                       <Image
-                        src={imageAssets.facility.operatingRoom}
-                        alt="Advanced Operating Room"
+                        src={facilityImages[(activeImageIndex + 1) % facilityImages.length].src}
+                        alt={facilityImages[(activeImageIndex + 1) % facilityImages.length].alt}
                         className="aspect-video rounded-xl object-cover w-full"
                       />
-                      <p className="text-sm font-semibold text-gray-900 mt-2 text-center">State-of-the-Art Equipment</p>
+                      <p className="text-sm font-semibold text-gray-900 mt-2 text-center">{facilityImages[(activeImageIndex + 1) % facilityImages.length].title}</p>
                     </div>
                   </div>
 
@@ -147,20 +171,40 @@ export function HomePage() {
                   <div className="absolute top-48 left-0 right-12 transform -rotate-2 hover:rotate-0 transition-all duration-500 hover:z-30 hover:scale-105">
                     <div className="bg-white rounded-2xl p-3 shadow-2xl">
                       <Image
-                        src={imageAssets.facility.reception}
-                        alt="Comfortable Reception Area"
+                        src={facilityImages[(activeImageIndex + 2) % facilityImages.length].src}
+                        alt={facilityImages[(activeImageIndex + 2) % facilityImages.length].alt}
                         className="aspect-video rounded-xl object-cover w-full"
                       />
-                      <p className="text-sm font-semibold text-gray-900 mt-2 text-center">Welcoming Environment</p>
+                      <p className="text-sm font-semibold text-gray-900 mt-2 text-center">{facilityImages[(activeImageIndex + 2) % facilityImages.length].title}</p>
                     </div>
                   </div>
                 </div>
 
-                {/* Badge */}
+                {/* Badge with Click Indicator */}
                 <div className="absolute -bottom-4 left-1/2 transform -translate-x-1/2">
-                  <div className="bg-gradient-to-br from-green-500 to-green-700 text-white px-6 py-3 rounded-xl shadow-xl hover:scale-105 transition-transform cursor-pointer">
+                  <div className="bg-gradient-to-br from-green-500 to-green-700 text-white px-6 py-3 rounded-xl shadow-xl hover:scale-105 transition-transform cursor-pointer" onClick={handleImageClick}>
                     <div className="text-sm font-bold text-center">Citizens Hospital, Nallagandla</div>
+                    <div className="text-xs text-center text-green-100 mt-1">Click to view more</div>
                   </div>
+                </div>
+
+                {/* Dots Indicator */}
+                <div className="absolute -bottom-16 left-1/2 transform -translate-x-1/2 flex gap-2">
+                  {facilityImages.map((_, index) => (
+                    <button
+                      key={index}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setActiveImageIndex(index);
+                      }}
+                      className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${
+                        index === activeImageIndex
+                          ? 'bg-green-600 w-8'
+                          : 'bg-gray-300 hover:bg-gray-400'
+                      }`}
+                      aria-label={`View image ${index + 1}`}
+                    />
+                  ))}
                 </div>
               </div>
             </div>
