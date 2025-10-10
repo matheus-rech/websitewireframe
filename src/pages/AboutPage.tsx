@@ -50,7 +50,12 @@ function Hero() {
         }}
       />
       {/* subtle grid */}
-      <div className="pointer-events-none absolute inset-0 bg-[url('data:image/svg+xml;utf8,<svg opacity=\"0.08\" xmlns=\"http://www.w3.org/2000/svg\" width=\"40\" height=\"40\" viewBox=\"0 0 40 40\"><path d=\"M0 39.5h40M39.5 0v40\" stroke=\"white\"/></svg>')]"></div>
+      <div
+        className="pointer-events-none absolute inset-0"
+        style={{
+          backgroundImage: `url("data:image/svg+xml,%3Csvg opacity='0.08' xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cpath d='M0 39.5h40M39.5 0v40' stroke='white'/%3E%3C/svg%3E")`
+        }}
+      ></div>
 
       <div className="relative container mx-auto px-4 pt-20 pb-16 lg:pt-28 lg:pb-24 text-white">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
@@ -137,12 +142,12 @@ function Hero() {
 function AboutBio() {
   return (
     <Section>
-      <SectionHeading>About {practitioner.firstName || practitioner.name.split(" ")[0]}</SectionHeading>
+      <SectionHeading>About {practitioner.name.split(" ")[0]}</SectionHeading>
       <div className="mx-auto max-w-4xl text-gray-700">
         <p className="text-xl leading-relaxed">{practitioner.bio}</p>
         <p className="mt-6">
           With over <strong>{stats.yearsOfExperience} years</strong> of experience in neurosurgery,{" "}
-          {practitioner.lastName || practitioner.name} has established himself as one of Hyderabad&apos;s most trusted
+          {practitioner.name} has established himself as one of Hyderabad&apos;s most trusted
           neurosurgeons. His commitment to excellence is reflected in his academic achievements, having secured gold
           medals in both MBBS and MS degrees, and topping the MCh Neurosurgery examination.
         </p>
