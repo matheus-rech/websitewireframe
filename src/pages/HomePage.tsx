@@ -29,7 +29,7 @@ export function HomePage() {
       </div>
 
       {/* Hero Section */}
-      <section className="relative min-h-[85vh] flex items-center overflow-hidden bg-gradient-to-br from-slate-50 to-blue-50">
+      <section className="relative min-h-[90vh] flex items-center overflow-hidden bg-gradient-to-br from-slate-50 to-blue-50">
         {/* Large Backdrop Pattern */}
         <div className="absolute inset-0 z-0">
           <div className="absolute inset-0" style={{
@@ -45,20 +45,31 @@ export function HomePage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             {/* Left Content */}
             <div>
-              <div className="inline-flex items-center gap-2 px-4 py-2 bg-green-50 border border-green-200 rounded-full mb-6 hover:bg-green-100 transition-colors duration-300">
-                <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
-                <span className="text-sm font-medium text-green-900">Specialized Neurological Care</span>
+              {/* Logo */}
+              <div className="mb-8">
+                <div className="relative inline-block">
+                  <Image
+                    src={imageAssets.hero.brainCare}
+                    alt="Panchatatva Healthcare Logo"
+                    className="w-32 h-32 rounded-2xl object-cover shadow-xl ring-4 ring-white"
+                  />
+                </div>
               </div>
 
-              <h1 className="text-5xl lg:text-6xl font-bold mb-6 leading-tight text-gray-900">
-                Expert Brain & Spine
-                <span className="block mt-2 bg-gradient-to-r from-blue-600 via-green-600 to-blue-700 bg-clip-text text-transparent">Surgery in Hyderabad</span>
+              <h1 className="text-4xl lg:text-5xl font-bold mb-4 leading-tight text-gray-900">
+                PANCHATATVA HEALTHCARE LLP
               </h1>
 
-              <p className="text-xl mb-8 text-gray-700 leading-relaxed">
-                Dr. Rajesh Reddy Sannareddy offers advanced neurosurgical treatments with
-                <span className="font-semibold text-gray-900"> 5000+ successful procedures</span>. From minimally invasive spine surgery to
-                emergency stroke care - comprehensive neurological solutions.
+              <h2 className="text-2xl lg:text-3xl font-semibold mb-6 bg-gradient-to-r from-blue-600 via-green-600 to-blue-700 bg-clip-text text-transparent">
+                Empowering minds, connecting stakeholders
+              </h2>
+
+              <p className="text-lg mb-6 text-gray-700 leading-relaxed">
+                We are a purpose-driven organization dedicated to transforming neurological and mental health care through compassion, collaboration, and innovation.
+              </p>
+
+              <p className="text-base mb-8 text-gray-600 leading-relaxed">
+                By combining clinical excellence with technology and inclusive outreach, we ensure dignity, access, and holistic support for every individual, everywhere.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-4 mb-10">
@@ -70,12 +81,14 @@ export function HomePage() {
                     Book Consultation
                   </Button>
                 </Link>
-                <Button size="lg" variant="outline" className="w-full sm:w-auto border-2 border-gray-900 text-gray-900 hover:bg-gray-900 hover:text-white font-semibold px-8">
-                  <svg className="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
-                    <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clipRule="evenodd" />
-                  </svg>
-                  Emergency: 24/7
-                </Button>
+                <Link to="/about">
+                  <Button size="lg" variant="outline" className="w-full sm:w-auto border-2 border-gray-900 text-gray-900 hover:bg-gray-900 hover:text-white font-semibold px-8">
+                    <svg className="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                      <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clipRule="evenodd" />
+                    </svg>
+                    Learn More
+                  </Button>
+                </Link>
               </div>
 
               {/* Quick Stats */}
@@ -83,7 +96,7 @@ export function HomePage() {
                 <div className="group">
                   <div className="bg-white rounded-xl p-5 border border-gray-200 hover:border-blue-400 hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
                     <div className="text-3xl font-bold text-blue-600 mb-1">{stats.procedures}</div>
-                    <div className="text-xs text-gray-600 font-medium">Surgeries</div>
+                    <div className="text-xs text-gray-600 font-medium">Procedures</div>
                   </div>
                 </div>
                 <div className="group">
@@ -94,47 +107,59 @@ export function HomePage() {
                 </div>
                 <div className="group">
                   <div className="bg-white rounded-xl p-5 border border-gray-200 hover:border-yellow-400 hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
-                    <div className="text-3xl font-bold text-yellow-600 mb-1">{stats.rating}/5</div>
-                    <div className="text-xs text-gray-600 font-medium">Rating</div>
+                    <div className="text-3xl font-bold text-yellow-600 mb-1">24/7</div>
+                    <div className="text-xs text-gray-600 font-medium">Available</div>
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* Right Content - Hero Image */}
+            {/* Right Content - Facility Photos Ribbon */}
             <div className="relative">
-              <div className="relative group">
-                {/* Image Container */}
-                <div className="relative bg-gradient-to-br from-blue-100 to-green-100 rounded-3xl p-1 hover:from-blue-200 hover:to-green-200 transition-all duration-500">
-                  <div className="bg-white rounded-3xl p-6 shadow-xl">
-                    <Image
-                      src={imageAssets.hero.brainCare}
-                      alt="Professional Brain Care - Dr. Rajesh Reddy Neurosurgery"
-                      className="aspect-video rounded-2xl object-cover w-full"
-                    />
-                  </div>
-                </div>
-
-                {/* Floating Card */}
-                <div className="absolute -bottom-6 -left-6 right-6 bg-white rounded-2xl p-5 shadow-2xl border border-gray-100 hover:-translate-y-2 transition-all duration-300">
-                  <div className="flex items-center gap-4">
-                    <div className="w-14 h-14 bg-gradient-to-br from-green-400 to-green-600 rounded-xl flex items-center justify-center shadow-lg flex-shrink-0">
-                      <svg className="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 20 20">
-                        <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                      </svg>
+              <div className="relative">
+                {/* Ribbon Effect - Tilted Photos Stack */}
+                <div className="relative h-[500px]">
+                  {/* Photo 1 */}
+                  <div className="absolute top-0 left-0 right-12 transform -rotate-3 hover:rotate-0 transition-all duration-500 hover:z-30 hover:scale-105">
+                    <div className="bg-white rounded-2xl p-3 shadow-2xl">
+                      <Image
+                        src={imageAssets.facility.exterior}
+                        alt="Panchatatva Healthcare Facility"
+                        className="aspect-video rounded-xl object-cover w-full"
+                      />
+                      <p className="text-sm font-semibold text-gray-900 mt-2 text-center">Modern Healthcare Facility</p>
                     </div>
-                    <div className="flex-1">
-                      <p className="text-base font-bold text-gray-900 mb-0.5">Available Today</p>
-                      <p className="text-sm text-gray-600">Same-day consultations</p>
+                  </div>
+
+                  {/* Photo 2 */}
+                  <div className="absolute top-24 left-8 right-4 transform rotate-2 hover:rotate-0 transition-all duration-500 hover:z-30 hover:scale-105">
+                    <div className="bg-white rounded-2xl p-3 shadow-2xl">
+                      <Image
+                        src={imageAssets.facility.operatingRoom}
+                        alt="Advanced Operating Room"
+                        className="aspect-video rounded-xl object-cover w-full"
+                      />
+                      <p className="text-sm font-semibold text-gray-900 mt-2 text-center">State-of-the-Art Equipment</p>
+                    </div>
+                  </div>
+
+                  {/* Photo 3 */}
+                  <div className="absolute top-48 left-0 right-12 transform -rotate-2 hover:rotate-0 transition-all duration-500 hover:z-30 hover:scale-105">
+                    <div className="bg-white rounded-2xl p-3 shadow-2xl">
+                      <Image
+                        src={imageAssets.facility.reception}
+                        alt="Comfortable Reception Area"
+                        className="aspect-video rounded-xl object-cover w-full"
+                      />
+                      <p className="text-sm font-semibold text-gray-900 mt-2 text-center">Welcoming Environment</p>
                     </div>
                   </div>
                 </div>
 
                 {/* Badge */}
-                <div className="absolute -top-4 -right-4">
-                  <div className="bg-gradient-to-br from-blue-500 to-blue-700 text-white px-5 py-3 rounded-xl shadow-xl hover:scale-105 transition-transform cursor-pointer">
-                    <div className="text-xs font-medium">Experience</div>
-                    <div className="text-xl font-bold">{stats.yearsOfExperience}+ Years</div>
+                <div className="absolute -bottom-4 left-1/2 transform -translate-x-1/2">
+                  <div className="bg-gradient-to-br from-green-500 to-green-700 text-white px-6 py-3 rounded-xl shadow-xl hover:scale-105 transition-transform cursor-pointer">
+                    <div className="text-sm font-bold text-center">Citizens Hospital, Nallagandla</div>
                   </div>
                 </div>
               </div>
@@ -206,178 +231,6 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* About Doctor Section */}
-      <section className="py-20 bg-gradient-to-br from-green-50 to-blue-50">
-        <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            {/* Doctor Image */}
-            <div className="relative lg:order-1 order-2">
-              <div className="relative group">
-                <div className="absolute -inset-1 bg-gradient-to-r from-green-500 to-blue-500 rounded-3xl opacity-25 group-hover:opacity-40 transition-opacity"></div>
-                <Image
-                  src={imageAssets.doctor.portrait}
-                  alt="Dr. Rajesh Reddy Sannareddy - Leading Neurosurgeon"
-                  className="relative aspect-[3/4] rounded-3xl object-cover w-full shadow-2xl"
-                />
-              </div>
-
-              {/* Achievement Badges */}
-              <div className="absolute -bottom-6 left-6 right-6 bg-white rounded-2xl p-5 shadow-xl border border-gray-100">
-                <div className="grid grid-cols-2 gap-4 text-center">
-                  <div>
-                    <div className="text-3xl font-bold text-green-600">{stats.procedures}</div>
-                    <div className="text-xs text-gray-600 font-medium">Surgeries</div>
-                  </div>
-                  <div>
-                    <div className="text-3xl font-bold text-blue-600">{stats.yearsOfExperience}+</div>
-                    <div className="text-xs text-gray-600 font-medium">Years Exp</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="lg:order-2 order-1">
-              <div className="inline-flex items-center gap-2 px-4 py-2 bg-green-100 border border-green-200 rounded-full mb-6">
-                <span className="text-sm font-semibold text-green-800">Leading Neurosurgeon</span>
-              </div>
-              <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-6">
-                Meet Dr. Rajesh Reddy Sannareddy
-              </h2>
-              <p className="text-lg text-gray-700 mb-8 leading-relaxed">
-                Senior Consultant – Brain, Spine & Endovascular Neurosurgery
-              </p>
-
-              <div className="flex items-center gap-2 mb-8">
-                <div className="flex">
-                  {[1,2,3,4,5].map((star) => (
-                    <svg key={star} className="w-5 h-5 text-yellow-400 fill-current" viewBox="0 0 20 20">
-                      <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                    </svg>
-                  ))}
-                </div>
-                <span className="text-sm font-semibold text-gray-700">4.9/5 (127 reviews)</span>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-                <div>
-                  <h4 className="font-semibold text-gray-900 mb-3">Education & Training</h4>
-                  <ul className="space-y-2">
-                    {practitioner.qualifications.slice(0, 3).map((qual, index) => (
-                      <li key={index} className="text-sm text-gray-700 flex items-start">
-                        <svg className="w-4 h-4 mr-2 mt-0.5 text-green-600 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                        </svg>
-                        {qual}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div>
-                  <h4 className="font-semibold text-gray-900 mb-3">Specializations</h4>
-                  <ul className="space-y-2">
-                    {practitioner.specializations.slice(0, 3).map((spec, index) => (
-                      <li key={index} className="text-sm text-gray-700 flex items-start">
-                        <svg className="w-4 h-4 mr-2 mt-0.5 text-blue-600 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                        </svg>
-                        {spec}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-
-              <div className="flex flex-col sm:flex-row gap-4">
-                <Link to="/booking">
-                  <Button className="w-full sm:w-auto bg-green-600 hover:bg-green-700 text-white font-semibold px-8">
-                    Book Consultation
-                  </Button>
-                </Link>
-                <Button variant="outline" className="w-full sm:w-auto border-2 border-gray-900 text-gray-900 hover:bg-gray-900 hover:text-white font-semibold px-8">
-                  View Full Profile
-                </Button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Facility Showcase Section */}
-      <section className="py-20 bg-white">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-12">
-            <Badge className="mb-4 bg-blue-50 text-blue-700 border-blue-200">World-Class Facilities</Badge>
-            <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
-              State-of-the-Art Healthcare Environment
-            </h2>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              Experience advanced neurological care in modern, well-equipped facilities designed for your comfort and recovery.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <Card className="overflow-hidden hover:shadow-xl transition-shadow duration-300">
-              <div className="aspect-video relative overflow-hidden">
-                <Image
-                  src={imageAssets.facility.exterior}
-                  alt="Citizens Hospital Exterior - Modern Healthcare Facility"
-                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
-                />
-              </div>
-              <CardContent className="p-6">
-                <h3 className="text-xl font-bold text-gray-900 mb-2">Modern Healthcare Facility</h3>
-                <p className="text-gray-600">
-                  Citizens Hospital, Nallagandla - A premier healthcare destination equipped with cutting-edge medical technology.
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card className="overflow-hidden hover:shadow-xl transition-shadow duration-300">
-              <div className="aspect-video relative overflow-hidden">
-                <Image
-                  src={imageAssets.facility.operatingRoom}
-                  alt="Advanced Operating Room with Latest Equipment"
-                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
-                />
-              </div>
-              <CardContent className="p-6">
-                <h3 className="text-xl font-bold text-gray-900 mb-2">Advanced Operating Rooms</h3>
-                <p className="text-gray-600">
-                  Fully equipped surgical suites with the latest neurosurgical instruments and imaging technology.
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card className="overflow-hidden hover:shadow-xl transition-shadow duration-300">
-              <div className="aspect-video relative overflow-hidden">
-                <Image
-                  src={imageAssets.facility.reception}
-                  alt="Comfortable Reception and Waiting Area"
-                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
-                />
-              </div>
-              <CardContent className="p-6">
-                <h3 className="text-xl font-bold text-gray-900 mb-2">Comfortable Environment</h3>
-                <p className="text-gray-600">
-                  Welcoming reception area designed for patient comfort with efficient service and care coordination.
-                </p>
-              </CardContent>
-            </Card>
-          </div>
-
-          <div className="mt-12 text-center">
-            <Link to="/contact">
-              <Button size="lg" className="bg-green-600 hover:bg-green-700 text-white font-semibold">
-                <svg className="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
-                  <path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd" />
-                </svg>
-                Visit Citizens Hospital Location
-              </Button>
-            </Link>
-          </div>
-        </div>
-      </section>
 
       {/* Testimonials Section */}
       <section className="py-20 bg-gray-50">
