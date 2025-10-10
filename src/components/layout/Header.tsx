@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Button } from '../ui/Button';
 import { StatusBadge } from '../ui/Badge';
@@ -7,7 +7,17 @@ import { contactInfo } from '../../data/healthcareData';
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isServicesOpen, setIsServicesOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 20);
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   const navigation = [
     { name: 'Home', href: '/' },
@@ -27,7 +37,9 @@ export function Header() {
 
   return (
     <>
-      <header className="sticky top-0 z-50 bg-white shadow-md border-b border-gray-200">
+      <header className={`sticky top-0 z-50 backdrop-blur-md bg-white/95 border-b border-gray-200 transition-all duration-300 ${
+        scrolled ? 'shadow-lg' : 'shadow-sm'
+      }`}>
         {/* Emergency Alert Bar */}
         <div className="bg-red-600 text-white py-2 px-4 text-center text-sm font-medium">
           <span className="inline-flex items-center">
@@ -64,7 +76,9 @@ export function Header() {
 
         {/* Main Navigation */}
         <div className="container mx-auto px-4">
-          <div className="flex items-center justify-between py-4">
+          <div className={`flex items-center justify-between transition-all duration-300 ${
+            scrolled ? 'py-3' : 'py-4'
+          }`}>
             {/* Logo - Bigger and Better */}
             <Link to="/" className="flex items-center group">
               <div className="flex items-center space-x-3">
