@@ -19,7 +19,7 @@ export function ServicesPage() {
     <div className="min-h-screen bg-gray-50">
       {/* Hero Section */}
       <motion.section
-        className="bg-gradient-to-br from-blue-600 to-blue-800 text-white py-16"
+        className="bg-gradient-to-br from-green-700 to-green-900 text-white py-16"
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}

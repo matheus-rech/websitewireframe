@@ -52,7 +52,7 @@ export function BookingPage() {
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Hero Section */}
-      <section className="bg-gradient-to-br from-blue-600 to-blue-800 text-white py-16">
+      <section className="bg-gradient-to-br from-green-700 to-green-900 text-white py-16">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto text-center">
             <Badge variant="outline" className="mb-4 text-white border-white">
@@ -128,7 +128,7 @@ export function BookingPage() {
                             key={type.value}
                             className={`p-4 border-2 rounded-lg cursor-pointer transition-colors ${
                               bookingData.appointmentType === type.value
-                                ? 'border-primary bg-blue-50'
+                                ? 'border-primary bg-green-50'
                                 : 'border-gray-200 hover:border-gray-300'
                             }`}
                             onClick={() => handleInputChange('root', 'appointmentType', type.value)}

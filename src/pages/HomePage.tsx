@@ -417,17 +417,17 @@ export function HomePage() {
 
       {/* CTA Section */}
       <motion.section
-        className="py-20 bg-primary text-white"
+        className="py-20 bg-gradient-to-br from-green-700 to-green-900 text-white"
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.5 }}
       >
         <div className="container mx-auto px-4 text-center">
-          <h2 className="text-3xl lg:text-4xl font-bold mb-6">
+          <h2 className="text-3xl lg:text-4xl font-bold mb-6 drop-shadow-lg">
             Ready to Start Your Healing Journey?
           </h2>
-          <p className="text-xl text-blue-100 mb-8 max-w-2xl mx-auto">
+          <p className="text-xl text-white mb-8 max-w-2xl mx-auto drop-shadow-md">
             Don't let neurological conditions limit your life. Schedule a consultation 
             with Dr. Rajesh Reddy and take the first step toward recovery.
           </p>

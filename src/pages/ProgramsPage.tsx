@@ -11,16 +11,16 @@ export function ProgramsPage() {
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Hero Section */}
-      <section className="bg-gradient-to-br from-secondary to-primary text-white py-16">
+      <section className="bg-gradient-to-br from-green-700 to-green-900 text-white py-16">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto text-center">
             <Badge variant="outline" className="mb-4 text-white border-white">
               Comprehensive Care Programs
             </Badge>
-            <h1 className="text-4xl lg:text-5xl font-bold mb-6">
+            <h1 className="text-4xl lg:text-5xl font-bold mb-6 drop-shadow-lg">
               Treatment Programs & Pathways
             </h1>
-            <p className="text-xl text-blue-100 leading-relaxed">
+            <p className="text-xl text-white leading-relaxed drop-shadow-md">
               Structured treatment programs designed for optimal outcomes and comprehensive care 
               throughout your neurological health journey.
             </p>
@@ -177,7 +177,7 @@ export function ProgramsPage() {
                   </svg>
                 </div>
                 <h3 className="text-xl font-semibold mb-2">Proven Results</h3>
-                <p className="text-blue-100">
+                <p className="text-white">
                   Evidence-based programs with consistently high success rates and patient satisfaction.
                 </p>
               </div>
@@ -188,7 +188,7 @@ export function ProgramsPage() {
                   </svg>
                 </div>
                 <h3 className="text-xl font-semibold mb-2">Comprehensive Care</h3>
-                <p className="text-blue-100">
+                <p className="text-white">
                   Complete treatment pathway from diagnosis to recovery with ongoing support.
                 </p>
               </div>
@@ -199,7 +199,7 @@ export function ProgramsPage() {
                   </svg>
                 </div>
                 <h3 className="text-xl font-semibold mb-2">Personalized Approach</h3>
-                <p className="text-blue-100">
+                <p className="text-white">
                   Tailored treatment plans adapted to your specific condition and needs.
                 </p>
               </div>

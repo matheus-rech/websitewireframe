@@ -111,7 +111,7 @@ export function ResourcesPage() {
   return (
     <div className="pt-20">
       {/* Hero Section */}
-      <section className="bg-gradient-to-br from-blue-600 to-blue-800 text-white py-16">
+      <section className="bg-gradient-to-br from-green-700 to-green-900 text-white py-16">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl">
             <Badge variant="outline" className="mb-4 text-white border-white">
@@ -260,7 +260,7 @@ export function ResourcesPage() {
       <section className="py-16">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
-            <Card className="bg-gradient-to-r from-blue-600 to-blue-800 text-white">
+            <Card className="bg-gradient-to-r from-green-700 to-green-900 text-white">
               <CardContent className="p-8 text-center">
                 <h3 className="text-2xl font-bold mb-4">Stay Updated with Health Insights</h3>
                 <p className="mb-6 text-white">
