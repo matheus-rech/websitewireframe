@@ -431,17 +431,17 @@ export function HomePage() {
       <section className="py-16">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
-            <Card className="bg-gradient-to-r from-accent to-accent-dark text-white text-center">
+            <Card className="bg-gradient-to-r from-blue-600 to-green-600 text-white text-center border-0 shadow-2xl">
               <CardContent className="p-12">
-                <h3 className="text-3xl font-bold mb-4">Not Sure Where to Start?</h3>
-                <p className="text-xl mb-8 text-orange-100">
-                  Get personalized guidance with a free 10-minute discovery call. 
+                <h3 className="text-3xl font-bold mb-4 text-white">Not Sure Where to Start?</h3>
+                <p className="text-xl mb-8 text-white font-medium">
+                  Get personalized guidance with a free 10-minute discovery call.
                   Understand your condition and explore the best treatment options.
                 </p>
-                
+
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
                   <Link to="/booking">
-                    <Button size="lg" variant="secondary">
+                    <Button size="lg" className="bg-white text-blue-700 hover:bg-gray-100 font-semibold">
                       <svg className="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
                         <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
                       </svg>
@@ -449,7 +449,7 @@ export function HomePage() {
                     </Button>
                   </Link>
                   <a href={`https://wa.me/${contactInfo.whatsapp}`} target="_blank" rel="noopener noreferrer">
-                    <Button size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-accent">
+                    <Button size="lg" className="border-2 border-white bg-transparent text-white hover:bg-white hover:text-green-700 font-semibold">
                       <svg className="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
                         <path fillRule="evenodd" d="M18 10c0 3.866-3.582 7-8 7a8.841 8.841 0 01-4.083-.98L2 17l1.338-3.123C2.493 12.767 2 11.434 2 10c0-3.866 3.582-7 8-7s8 3.134 8 7zM7 9H5v2h2V9zm8 0h-2v2h2V9zM9 9h2v2H9V9z" clipRule="evenodd" />
                       </svg>
@@ -458,7 +458,7 @@ export function HomePage() {
                   </a>
                 </div>
 
-                <p className="text-sm text-orange-200 mt-4">
+                <p className="text-sm text-white mt-4 font-medium">
                   Available Mon-Sat 9AM-8PM • Emergency consultations available 24/7
                 </p>
               </CardContent>
