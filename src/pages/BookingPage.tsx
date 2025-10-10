@@ -52,16 +52,16 @@ export function BookingPage() {
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Hero Section */}
-      <section className="bg-gradient-to-br from-primary to-primary-dark text-white py-16">
+      <section className="bg-gradient-to-br from-blue-600 to-blue-800 text-white py-16">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto text-center">
             <Badge variant="outline" className="mb-4 text-white border-white">
               Book Your Appointment
             </Badge>
-            <h1 className="text-4xl lg:text-5xl font-bold mb-6">
+            <h1 className="text-4xl drop-shadow-lg lg:text-5xl font-bold mb-6">
               Schedule Your Consultation
             </h1>
-            <p className="text-xl text-blue-100 leading-relaxed">
+            <p className="text-xl text-white drop-shadow-md leading-relaxed">
               Take the first step toward better neurological health. 
               Dr. Rajesh Reddy is ready to provide expert care tailored to your needs.
             </p>
@@ -493,10 +493,10 @@ export function BookingPage() {
       <section className="py-16 bg-primary text-white">
         <div className="container mx-auto px-4 text-center">
           <div className="max-w-4xl mx-auto">
-            <h2 className="text-3xl font-bold mb-6">
+            <h2 className="text-3xl drop-shadow-lg font-bold mb-6">
               Prefer to Book by Phone?
             </h2>
-            <p className="text-xl text-blue-100 mb-8">
+            <p className="text-xl text-white drop-shadow-md mb-8">
               Our booking team is available to assist you with scheduling your appointment.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">

@@ -111,16 +111,16 @@ export function ResourcesPage() {
   return (
     <div className="pt-20">
       {/* Hero Section */}
-      <section className="bg-gradient-to-br from-primary to-primary-dark text-white py-16">
+      <section className="bg-gradient-to-br from-blue-600 to-blue-800 text-white py-16">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl">
             <Badge variant="outline" className="mb-4 text-white border-white">
               Educational Resources
             </Badge>
-            <h1 className="text-4xl lg:text-5xl font-bold mb-6">
+            <h1 className="text-4xl drop-shadow-lg lg:text-5xl font-bold mb-6">
               Knowledge for Better Health
             </h1>
-            <p className="text-xl text-blue-100 mb-8">
+            <p className="text-xl text-white drop-shadow-md mb-8">
               Evidence-based guides, patient education materials, and expert insights 
               to help you make informed decisions about your neurological health.
             </p>
@@ -145,7 +145,7 @@ export function ResourcesPage() {
       <section className="py-16">
         <div className="container mx-auto px-4">
           <div className="max-w-6xl mx-auto">
-            <h2 className="text-3xl font-bold text-center mb-12">Featured Resources</h2>
+            <h2 className="text-3xl drop-shadow-lg font-bold text-center mb-12">Featured Resources</h2>
             
             <div className="grid md:grid-cols-2 gap-8 mb-16">
               {featuredResources.map((resource) => (
@@ -192,7 +192,7 @@ export function ResourcesPage() {
       <section className="py-16 bg-gray-50">
         <div className="container mx-auto px-4">
           <div className="max-w-6xl mx-auto">
-            <h2 className="text-3xl font-bold text-center mb-8">All Resources</h2>
+            <h2 className="text-3xl drop-shadow-lg font-bold text-center mb-8">All Resources</h2>
             
             {/* Category Filter */}
             <div className="flex flex-wrap justify-center gap-2 mb-12">
@@ -260,10 +260,10 @@ export function ResourcesPage() {
       <section className="py-16">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
-            <Card className="bg-gradient-to-r from-primary to-primary-dark text-white">
+            <Card className="bg-gradient-to-r from-blue-600 to-blue-800 text-white">
               <CardContent className="p-8 text-center">
                 <h3 className="text-2xl font-bold mb-4">Stay Updated with Health Insights</h3>
-                <p className="mb-6 text-blue-100">
+                <p className="mb-6 text-white">
                   Get the latest articles, guides, and health tips delivered to your inbox monthly.
                 </p>
                 
@@ -292,7 +292,7 @@ export function ResourcesPage() {
       <section className="py-16 bg-gray-50">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
-            <h2 className="text-3xl font-bold text-center mb-12">Frequently Asked Questions</h2>
+            <h2 className="text-3xl drop-shadow-lg font-bold text-center mb-12">Frequently Asked Questions</h2>
             
             <div className="space-y-6">
               {[

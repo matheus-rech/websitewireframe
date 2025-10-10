@@ -47,17 +47,17 @@ export function ContactPage() {
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Hero Section */}
-      <section className="bg-gradient-to-br from-primary to-primary-dark text-white py-16">
+      <section className="bg-gradient-to-br from-blue-600 to-blue-800 text-white py-16">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto text-center">
-            <Badge variant="outline" className="mb-4 text-white border-white">
+            <Badge variant="outline" className="mb-4 text-white border-white bg-white/10">
               Get In Touch
             </Badge>
-            <h1 className="text-4xl lg:text-5xl font-bold mb-6">
+            <h1 className="text-4xl lg:text-5xl font-bold mb-6 text-white drop-shadow-lg">
               Contact Us
             </h1>
-            <p className="text-xl text-blue-100 leading-relaxed">
-              Reach out to PANCHATATVA HEALTHCARE for consultations, appointments, 
+            <p className="text-xl text-white leading-relaxed drop-shadow-md">
+              Reach out to PANCHATATVA HEALTHCARE for consultations, appointments,
               or any questions about our neurosurgical services.
             </p>
           </div>

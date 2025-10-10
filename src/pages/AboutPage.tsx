@@ -11,7 +11,7 @@ export function AboutPage() {
   return (
     <div className="min-h-screen bg-white">
       {/* Hero Section */}
-      <section className="bg-gradient-to-br from-primary to-primary-dark text-white py-20">
+      <section className="bg-gradient-to-br from-blue-600 to-blue-800 text-white py-20">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
@@ -21,7 +21,7 @@ export function AboutPage() {
               <h1 className="text-4xl lg:text-5xl font-bold mb-6">
                 {practitioner.name}
               </h1>
-              <p className="text-xl text-blue-100 mb-6 leading-relaxed">
+              <p className="text-xl text-white mb-6 leading-relaxed">
                 {practitioner.title}
               </p>
               <div className="flex items-center mb-6">
@@ -32,7 +32,7 @@ export function AboutPage() {
                     </svg>
                   ))}
                 </div>
-                <span className="text-blue-100">{practitioner.rating}/5 ({practitioner.reviewCount} reviews)</span>
+                <span className="text-white">{practitioner.rating}/5 ({practitioner.reviewCount} reviews)</span>
               </div>
               <div className="flex flex-col sm:flex-row gap-4">
                 <Button size="lg" className="bg-white text-blue-700 hover:bg-gray-100 font-semibold">
@@ -173,19 +173,19 @@ export function AboutPage() {
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
               <div>
                 <div className="text-3xl lg:text-4xl font-bold text-accent mb-2">{stats.procedures}</div>
-                <div className="text-blue-100">Successful Surgeries</div>
+                <div className="text-white">Successful Surgeries</div>
               </div>
               <div>
                 <div className="text-3xl lg:text-4xl font-bold text-accent mb-2">{stats.yearsOfExperience}</div>
-                <div className="text-blue-100">Years Experience</div>
+                <div className="text-white">Years Experience</div>
               </div>
               <div>
                 <div className="text-3xl lg:text-4xl font-bold text-accent mb-2">{stats.successRate}</div>
-                <div className="text-blue-100">Success Rate</div>
+                <div className="text-white">Success Rate</div>
               </div>
               <div>
                 <div className="text-3xl lg:text-4xl font-bold text-accent mb-2">{stats.patientsServed}</div>
-                <div className="text-blue-100">Patients Served</div>
+                <div className="text-white">Patients Served</div>
               </div>
             </div>
           </div>
@@ -278,13 +278,13 @@ export function AboutPage() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 bg-gradient-to-r from-primary to-secondary text-white">
+      <section className="py-20 bg-gradient-to-r from-blue-600 to-blue-800 text-white">
         <div className="container mx-auto px-4 text-center">
           <div className="max-w-3xl mx-auto">
             <h2 className="text-3xl font-bold mb-6">
               Schedule Your Consultation Today
             </h2>
-            <p className="text-xl text-blue-100 mb-8">
+            <p className="text-xl text-white mb-8">
               Take the first step towards better neurological health. 
               Dr. Rajesh Reddy is ready to provide you with expert care and personalized treatment.
             </p>

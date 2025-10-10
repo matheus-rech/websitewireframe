@@ -19,7 +19,7 @@ export function ServicesPage() {
     <div className="min-h-screen bg-gray-50">
       {/* Hero Section */}
       <motion.section
-        className="bg-gradient-to-br from-primary to-primary-dark text-white py-16"
+        className="bg-gradient-to-br from-blue-600 to-blue-800 text-white py-16"
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
@@ -29,10 +29,10 @@ export function ServicesPage() {
             <Badge variant="outline" className="mb-4 text-white border-white">
               Comprehensive Neurosurgical Care
             </Badge>
-            <h1 className="text-4xl lg:text-5xl font-bold mb-6">
+            <h1 className="text-4xl drop-shadow-lg lg:text-5xl font-bold mb-6">
               Our Specialized Services
             </h1>
-            <p className="text-xl text-blue-100 leading-relaxed">
+            <p className="text-xl text-white drop-shadow-md leading-relaxed">
               Advanced neurosurgical treatments with cutting-edge technology and personalized care. 
               From emergency stroke intervention to complex brain and spine surgeries.
             </p>
@@ -230,10 +230,10 @@ export function ServicesPage() {
       >
         <div className="container mx-auto px-4 text-center">
           <div className="max-w-3xl mx-auto">
-            <h2 className="text-3xl font-bold mb-4 text-white drop-shadow-lg">
+            <h2 className="text-3xl drop-shadow-lg font-bold mb-4 text-white drop-shadow-lg">
               Need Emergency Neurosurgical Care?
             </h2>
-            <p className="text-xl text-white mb-6 drop-shadow-md">
+            <p className="text-xl text-white drop-shadow-md mb-6 drop-shadow-md">
               For stroke, head trauma, or other neurological emergencies,
               immediate intervention can be life-saving.
             </p>
@@ -265,7 +265,7 @@ export function ServicesPage() {
       >
         <div className="container mx-auto px-4 text-center">
           <div className="max-w-3xl mx-auto">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">
+            <h2 className="text-3xl drop-shadow-lg font-bold text-gray-900 mb-4">
               Not Sure Which Treatment Is Right for You?
             </h2>
             <p className="text-xl text-gray-600 mb-8">

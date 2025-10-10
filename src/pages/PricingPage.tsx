@@ -86,16 +86,16 @@ export function PricingPage() {
   return (
     <div className="pt-20">
       {/* Hero Section */}
-      <section className="bg-gradient-to-br from-primary to-primary-dark text-white py-16">
+      <section className="bg-gradient-to-br from-blue-600 to-blue-800 text-white py-16">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl">
             <Badge variant="outline" className="mb-4 text-white border-white">
               Transparent Pricing
             </Badge>
-            <h1 className="text-4xl lg:text-5xl font-bold mb-6">
+            <h1 className="text-4xl drop-shadow-lg lg:text-5xl font-bold mb-6">
               Clear, Honest Pricing for Quality Care
             </h1>
-            <p className="text-xl text-blue-100 mb-8">
+            <p className="text-xl text-white drop-shadow-md mb-8">
               No hidden fees, no surprises. Get detailed cost estimates before any procedure 
               with insurance assistance and flexible payment options.
             </p>
@@ -119,7 +119,7 @@ export function PricingPage() {
       <section className="py-16">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
-            <h2 className="text-3xl font-bold text-center mb-8">Our Pricing Philosophy</h2>
+            <h2 className="text-3xl drop-shadow-lg font-bold text-center mb-8">Our Pricing Philosophy</h2>
             <div className="grid md:grid-cols-2 gap-8">
               <Card>
                 <CardHeader>
@@ -198,7 +198,7 @@ export function PricingPage() {
       <section className="py-16 bg-gray-50">
         <div className="container mx-auto px-4">
           <div className="max-w-6xl mx-auto">
-            <h2 className="text-3xl font-bold text-center mb-12">Individual Service Pricing</h2>
+            <h2 className="text-3xl drop-shadow-lg font-bold text-center mb-12">Individual Service Pricing</h2>
             
             <div className="overflow-x-auto">
               <table className="w-full bg-white rounded-lg shadow-sm">
@@ -247,7 +247,7 @@ export function PricingPage() {
       <section className="py-16">
         <div className="container mx-auto px-4">
           <div className="max-w-6xl mx-auto">
-            <h2 className="text-3xl font-bold text-center mb-4">Care Package Pricing</h2>
+            <h2 className="text-3xl drop-shadow-lg font-bold text-center mb-4">Care Package Pricing</h2>
             <p className="text-gray-600 text-center mb-12">
               Comprehensive care pathways designed for better outcomes and value
             </p>
@@ -317,7 +317,7 @@ export function PricingPage() {
       <section className="py-16 bg-gray-50">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto text-center">
-            <h2 className="text-3xl font-bold mb-8">Flexible Payment Options</h2>
+            <h2 className="text-3xl drop-shadow-lg font-bold mb-8">Flexible Payment Options</h2>
             
             <div className="grid md:grid-cols-3 gap-8">
               <motion.div
