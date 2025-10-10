@@ -46,19 +46,6 @@ export function HomePage() {
     <div>
       <StructuredData type="organization" data={{}} />
       <StructuredData type="person" data={{}} />
-      {/* Emergency Notice Bar */}
-      <div className="bg-red-600 text-white py-2 px-4">
-        <div className="container mx-auto text-center">
-          <div className="flex items-center justify-center text-sm font-medium">
-            <svg className="w-4 h-4 mr-2 animate-pulse" fill="currentColor" viewBox="0 0 20 20">
-              <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clipRule="evenodd" />
-            </svg>
-            <span>STROKE EMERGENCY? Time is Brain! Call </span>
-            <a href="tel:+919381794243" className="underline font-bold mx-1">+91 9381794243</a>
-            <span> immediately for 24/7 coordination</span>
-          </div>
-        </div>
-      </div>
 
       {/* Hero Section */}
       <section className="relative min-h-[90vh] flex items-center overflow-hidden bg-gradient-to-br from-slate-50 to-blue-50">
