@@ -15,9 +15,9 @@ export const imageAssets = {
     emergencyCare: 'https://ik.imagekit.io/uhdpjnabs/panchatatva-healthcare/medical/emergency-care.jpg' // Generate this
   },
   facility: {
-    reception: 'https://ik.imagekit.io/uhdpjnabs/panchatatva-healthcare/facility/reception.jpg', // Generate this
-    operatingRoom: 'https://ik.imagekit.io/uhdpjnabs/panchatatva-healthcare/facility/operating-room.jpg', // Generate this
-    emergencyWard: 'https://ik.imagekit.io/uhdpjnabs/panchatatva-healthcare/facility/emergency-ward.jpg' // Generate this
+    exterior: 'https://ik.imagekit.io/uhdpjnabs/panchatatva-healthcare/facility/Screenshot_2025-10-09_230946.png?updatedAt=1760081677381',
+    operatingRoom: 'https://ik.imagekit.io/uhdpjnabs/panchatatva-healthcare/facility/Screenshot_2025-10-09_230958.png?updatedAt=1760081680918',
+    reception: 'https://ik.imagekit.io/uhdpjnabs/panchatatva-healthcare/facility/Screenshot_2025-10-09_231009.png?updatedAt=1760081684302'
   },
   doctor: {
     portrait: 'https://ik.imagekit.io/uhdpjnabs/panchatatva-healthcare/doctor/Dr_Rajesh.jpg?updatedAt=1760081690102',
