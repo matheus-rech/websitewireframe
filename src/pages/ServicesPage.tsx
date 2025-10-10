@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '../components/ui/Button';
 import { Card, CardHeader, CardTitle, CardContent, CardFooter } from '../components/ui/Card';
 import { Badge } from '../components/ui/Badge';
@@ -17,7 +18,12 @@ export function ServicesPage() {
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Hero Section */}
-      <section className="bg-gradient-to-br from-primary to-primary-dark text-white py-16">
+      <motion.section
+        className="bg-gradient-to-br from-primary to-primary-dark text-white py-16"
+        initial={{ opacity: 0, y: -20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+      >
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto text-center">
             <Badge variant="outline" className="mb-4 text-white border-white">
@@ -32,10 +38,15 @@ export function ServicesPage() {
             </p>
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* Services Content */}
-      <section className="py-16">
+      <motion.section
+        className="py-16"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.5, delay: 0.2 }}
+      >
         <div className="container mx-auto px-4">
           {/* Category Filter */}
           <div className="mb-12">
@@ -59,8 +70,14 @@ export function ServicesPage() {
 
           {/* Services Grid */}
           <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-8">
-            {filteredServices.map((service) => (
-              <Card key={service.id} variant="elevated" className="h-full">
+            {filteredServices.map((service, index) => (
+              <motion.div
+                key={service.id}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4, delay: index * 0.1 }}
+              >
+              <Card variant="elevated" className="h-full transition-transform duration-200 hover:-translate-y-1 hover:shadow-xl">
                 <CardHeader>
                   <div className="flex items-start justify-between mb-3">
                     <Badge variant="info" size="sm">
@@ -95,8 +112,15 @@ export function ServicesPage() {
                   </div>
 
                   {/* Expanded Details */}
+                  <AnimatePresence>
                   {expandedService === service.id && (
-                    <div className="mt-6 pt-4 border-t border-gray-100">
+                    <motion.div
+                      className="mt-6 pt-4 border-t border-gray-100"
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: 'auto' }}
+                      exit={{ opacity: 0, height: 0 }}
+                      transition={{ duration: 0.3 }}
+                    >
                       {/* Treatment Process */}
                       <div className="mb-6">
                         <h4 className="font-medium text-gray-900 mb-3">Treatment Process:</h4>
@@ -145,8 +169,9 @@ export function ServicesPage() {
                           ))}
                         </ul>
                       </div>
-                    </div>
+                    </motion.div>
                   )}
+                  </AnimatePresence>
                 </CardContent>
                 
                 <CardFooter>
@@ -175,13 +200,20 @@ export function ServicesPage() {
                   </div>
                 </CardFooter>
               </Card>
+              </motion.div>
             ))}
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* Emergency CTA */}
-      <section className="bg-red-600 text-white py-12">
+      <motion.section
+        className="bg-red-600 text-white py-12"
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5 }}
+      >
         <div className="container mx-auto px-4 text-center">
           <div className="max-w-3xl mx-auto">
             <h2 className="text-3xl font-bold mb-4 text-white drop-shadow-lg">
@@ -207,10 +239,16 @@ export function ServicesPage() {
             </div>
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* Consultation CTA */}
-      <section className="py-16 bg-gray-100">
+      <motion.section
+        className="py-16 bg-gray-100"
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5 }}
+      >
         <div className="container mx-auto px-4 text-center">
           <div className="max-w-3xl mx-auto">
             <h2 className="text-3xl font-bold text-gray-900 mb-4">
@@ -245,7 +283,7 @@ export function ServicesPage() {
             </div>
           </div>
         </div>
-      </section>
+      </motion.section>
     </div>
   );
 }
