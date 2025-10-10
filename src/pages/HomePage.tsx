@@ -29,82 +29,138 @@ export function HomePage() {
       </div>
 
       {/* Hero Section */}
-      <section className="bg-gradient-to-br from-primary to-primary-dark text-white py-20">
-        <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <Badge variant="outline" className="mb-4 text-white border-white">
-                Specialized Neurological Care
-              </Badge>
-              <h1 className="text-4xl lg:text-5xl font-bold mb-6 leading-tight">
-                Expert Brain & Spine Surgery in{' '}
-                <span className="text-accent">Hyderabad</span>
+      <section className="relative min-h-screen flex items-center overflow-hidden">
+        {/* Large Backdrop Image */}
+        <div className="absolute inset-0 z-0">
+          <div className="absolute inset-0 bg-gradient-to-br from-primary/95 via-primary-dark/90 to-blue-900/95 z-10"></div>
+          <Image
+            src={imageAssets.hero.brainCare}
+            alt="Medical Background"
+            className="w-full h-full object-cover opacity-40"
+          />
+
+          {/* Animated Background Elements */}
+          <div className="absolute inset-0 z-20">
+            <div className="absolute top-20 left-10 w-72 h-72 bg-blue-400/10 rounded-full blur-3xl animate-float"></div>
+            <div className="absolute bottom-20 right-10 w-96 h-96 bg-green-400/10 rounded-full blur-3xl animate-float" style={{ animationDelay: '2s' }}></div>
+            <div className="absolute top-1/2 left-1/3 w-64 h-64 bg-accent/10 rounded-full blur-3xl animate-float" style={{ animationDelay: '4s' }}></div>
+          </div>
+        </div>
+
+        {/* Content */}
+        <div className="container mx-auto px-4 relative z-30 py-20">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            {/* Left Content */}
+            <div className="lg:col-span-7 text-white">
+              <div className="animate-slide-up">
+                <Badge variant="outline" className="mb-6 text-white border-white/30 bg-white/10 backdrop-blur-sm hover:bg-white/20 hover:border-white/50 transition-all duration-300">
+                  <span className="flex items-center gap-2">
+                    <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+                    Specialized Neurological Care
+                  </span>
+                </Badge>
+              </div>
+
+              <h1 className="text-5xl lg:text-7xl font-bold mb-6 leading-tight animate-slide-up" style={{ animationDelay: '0.1s' }}>
+                Expert Brain & Spine
+                <span className="block mt-2 text-transparent bg-clip-text bg-gradient-to-r from-accent via-yellow-300 to-orange-400 animate-shimmer">Surgery in Hyderabad</span>
               </h1>
-              <p className="text-xl mb-8 text-blue-100 leading-relaxed">
-                Dr. Rajesh Reddy Sannareddy offers advanced neurosurgical treatments with 
-                5000+ successful procedures. From minimally invasive spine surgery to 
+
+              <p className="text-xl lg:text-2xl mb-10 text-blue-50 leading-relaxed max-w-2xl animate-slide-up" style={{ animationDelay: '0.2s' }}>
+                Dr. Rajesh Reddy Sannareddy offers advanced neurosurgical treatments with
+                <span className="font-semibold text-white"> 5000+ successful procedures</span>. From minimally invasive spine surgery to
                 emergency stroke care - comprehensive neurological solutions.
               </p>
-              
-              <div className="flex flex-col sm:flex-row gap-4 mb-8">
+
+              <div className="flex flex-col sm:flex-row gap-4 mb-12 animate-slide-up" style={{ animationDelay: '0.3s' }}>
                 <Link to="/booking">
-                  <Button size="lg" variant="secondary">
-                    <svg className="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                  <Button size="xl" variant="secondary" className="group shadow-2xl hover:shadow-accent/50">
+                    <svg className="w-6 h-6 mr-2 transform group-hover:rotate-12 transition-transform" fill="currentColor" viewBox="0 0 20 20">
                       <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
                     </svg>
                     Book Consultation
                   </Button>
                 </Link>
-                <Button size="lg" variant="outline">
-                  <svg className="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                <Button size="xl" variant="outline" className="border-2 border-white text-white hover:bg-white hover:text-primary shadow-xl hover:shadow-2xl">
+                  <svg className="w-6 h-6 mr-2" fill="currentColor" viewBox="0 0 20 20">
                     <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clipRule="evenodd" />
                   </svg>
                   Emergency: 24/7
                 </Button>
               </div>
 
-              {/* Quick Stats */}
-              <div className="grid grid-cols-3 gap-4 text-center">
-                <div>
-                  <div className="text-2xl font-bold text-accent">{stats.procedures}</div>
-                  <div className="text-sm text-blue-100">Surgeries</div>
+              {/* Quick Stats - Enhanced */}
+              <div className="grid grid-cols-3 gap-6 animate-slide-up" style={{ animationDelay: '0.4s' }}>
+                <div className="group cursor-pointer">
+                  <div className="bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/20 hover:bg-white/20 hover:border-white/40 transition-all duration-300 hover:scale-110 hover:-translate-y-2 shadow-lg hover:shadow-2xl">
+                    <div className="text-4xl font-bold text-accent mb-2 group-hover:scale-110 transition-transform">{stats.procedures}</div>
+                    <div className="text-sm text-blue-100 font-medium">Successful Surgeries</div>
+                  </div>
                 </div>
-                <div>
-                  <div className="text-2xl font-bold text-accent">{stats.successRate}</div>
-                  <div className="text-sm text-blue-100">Success Rate</div>
+                <div className="group cursor-pointer">
+                  <div className="bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/20 hover:bg-white/20 hover:border-white/40 transition-all duration-300 hover:scale-110 hover:-translate-y-2 shadow-lg hover:shadow-2xl">
+                    <div className="text-4xl font-bold text-accent mb-2 group-hover:scale-110 transition-transform">{stats.successRate}</div>
+                    <div className="text-sm text-blue-100 font-medium">Success Rate</div>
+                  </div>
                 </div>
-                <div>
-                  <div className="text-2xl font-bold text-accent">{stats.rating}/5</div>
-                  <div className="text-sm text-blue-100">Patient Rating</div>
+                <div className="group cursor-pointer">
+                  <div className="bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/20 hover:bg-white/20 hover:border-white/40 transition-all duration-300 hover:scale-110 hover:-translate-y-2 shadow-lg hover:shadow-2xl">
+                    <div className="text-4xl font-bold text-accent mb-2 group-hover:scale-110 transition-transform">{stats.rating}/5</div>
+                    <div className="text-sm text-blue-100 font-medium">Patient Rating</div>
+                  </div>
                 </div>
               </div>
             </div>
 
-            {/* Hero Image */}
-            <div className="relative">
-              <div className="bg-white bg-opacity-10 rounded-lg p-8 backdrop-blur-sm">
-                <Image
-                  src={imageAssets.hero.brainCare}
-                  alt="Professional Brain Care - Dr. Rajesh Reddy Neurosurgery"
-                  className="aspect-video rounded-lg object-cover w-full"
-                />
-              </div>
-              
-              {/* Floating Cards */}
-              <div className="absolute -bottom-6 -left-6 bg-white rounded-lg p-4 shadow-lg max-w-xs">
-                <div className="flex items-center">
-                  <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
-                    <svg className="w-6 h-6 text-green-600" fill="currentColor" viewBox="0 0 20 20">
-                      <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                    </svg>
+            {/* Right Content - Hero Image Card */}
+            <div className="lg:col-span-5 relative animate-slide-up" style={{ animationDelay: '0.2s' }}>
+              <div className="relative group perspective-1000">
+                {/* Glowing Border Effect */}
+                <div className="absolute -inset-1 bg-gradient-to-r from-accent via-yellow-400 to-orange-500 rounded-3xl opacity-75 group-hover:opacity-100 blur-xl group-hover:blur-2xl transition-all duration-500 animate-glow"></div>
+
+                {/* Main Image Container */}
+                <div className="relative bg-white/10 backdrop-blur-xl rounded-3xl p-6 border border-white/30 transform group-hover:scale-105 transition-all duration-500 shadow-2xl">
+                  <Image
+                    src={imageAssets.doctor.portrait}
+                    alt="Dr. Rajesh Reddy Sannareddy - Leading Neurosurgeon"
+                    className="aspect-[4/5] rounded-2xl object-cover w-full shadow-2xl"
+                  />
+
+                  {/* Floating Info Card */}
+                  <div className="absolute -bottom-8 -left-8 right-8 bg-white rounded-2xl p-6 shadow-2xl transform group-hover:-translate-y-2 transition-all duration-300 animate-float">
+                    <div className="flex items-center gap-4">
+                      <div className="w-16 h-16 bg-gradient-to-br from-green-400 to-green-600 rounded-2xl flex items-center justify-center shadow-lg flex-shrink-0">
+                        <svg className="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                        </svg>
+                      </div>
+                      <div className="flex-1">
+                        <p className="text-lg font-bold text-gray-900 mb-1">Available Today</p>
+                        <p className="text-sm text-gray-600">Same-day consultations • 24/7 Emergency</p>
+                      </div>
+                    </div>
                   </div>
-                  <div className="ml-3">
-                    <p className="text-sm font-semibold text-gray-900">Available Today</p>
-                    <p className="text-xs text-gray-600">Same-day consultations</p>
+
+                  {/* Achievement Badges */}
+                  <div className="absolute -top-4 -right-4 space-y-3">
+                    <div className="bg-gradient-to-br from-blue-500 to-blue-700 text-white px-4 py-2 rounded-xl shadow-lg transform hover:scale-110 transition-transform cursor-pointer animate-float">
+                      <div className="text-xs font-medium">Experience</div>
+                      <div className="text-xl font-bold">{stats.yearsOfExperience}+ Years</div>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+
+        {/* Scroll Indicator */}
+        <div className="absolute bottom-10 left-1/2 transform -translate-x-1/2 z-30 animate-bounce">
+          <div className="flex flex-col items-center gap-2 text-white/60 hover:text-white transition-colors cursor-pointer">
+            <span className="text-sm font-medium">Scroll to explore</span>
+            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+            </svg>
           </div>
         </div>
       </section>
