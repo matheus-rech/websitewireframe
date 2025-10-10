@@ -2,7 +2,9 @@ import React from 'react';
 import { Button } from '../components/ui/Button';
 import { Card, CardHeader, CardTitle, CardContent } from '../components/ui/Card';
 import { Badge } from '../components/ui/Badge';
+import { Image } from '../components/ui/Image';
 import { practitioner, testimonials, stats } from '../data/healthcareData';
+import { imageAssets } from '../utils/images';
 
 export function AboutPage() {
   return (
@@ -35,25 +37,19 @@ export function AboutPage() {
                 <Button size="lg" className="bg-white text-blue-700 hover:bg-gray-100 font-semibold">
                   Book Consultation
                 </Button>
-                <Button size="lg" className="border-2 border-white bg-transparent text-white hover:bg-white hover:text-blue-700 font-semibold">
-                  Download CV
-                </Button>
               </div>
             </div>
 
-            {/* Doctor Image Placeholder */}
+            {/* Doctor Image */}
             <div className="relative">
-              <div className="aspect-square bg-white bg-opacity-10 rounded-lg p-8 backdrop-blur-sm">
-                <div className="h-full bg-white bg-opacity-20 rounded-lg flex items-center justify-center">
-                  <div className="text-center text-white">
-                    <svg className="w-32 h-32 mx-auto mb-4 opacity-60" fill="currentColor" viewBox="0 0 20 20">
-                      <path fillRule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clipRule="evenodd" />
-                    </svg>
-                    <p className="text-lg font-medium">Dr. Rajesh Reddy Sannareddy</p>
-                  </div>
-                </div>
+              <div className="aspect-[3/4] rounded-2xl overflow-hidden shadow-2xl border-4 border-white/20">
+                <Image
+                  src={imageAssets.doctor.portrait}
+                  alt="Dr. Rajesh Reddy Sannareddy - Leading Neurosurgeon"
+                  className="w-full h-full object-cover"
+                />
               </div>
-              
+
               {/* Achievement Badges */}
               <div className="absolute top-4 right-4 space-y-2">
                 <Badge variant="success" className="block">
