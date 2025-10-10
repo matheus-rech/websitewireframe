@@ -10,9 +10,9 @@ interface CardProps {
 
 export function Card({ className, children, variant = 'default', padding = 'md' }: CardProps) {
   const variants = {
-    default: 'bg-white shadow-sm',
-    elevated: 'bg-white shadow-lg hover:shadow-xl transition-shadow duration-300',
-    bordered: 'bg-white border border-gray-200'
+    default: 'bg-white shadow-sm hover:shadow-md transition-all duration-300 hover:-translate-y-1',
+    elevated: 'bg-white shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 hover:scale-[1.02]',
+    bordered: 'bg-white border border-gray-200 hover:border-primary/30 hover:shadow-lg transition-all duration-300 hover:-translate-y-1'
   };
 
   const paddings = {
@@ -23,8 +23,11 @@ export function Card({ className, children, variant = 'default', padding = 'md' 
   };
 
   return (
-    <div className={cn('rounded-lg', variants[variant], paddings[padding], className)}>
-      {children}
+    <div className={cn('group rounded-lg cursor-pointer overflow-hidden', variants[variant], paddings[padding], className)}>
+      <div className="relative">
+        <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+        <div className="relative">{children}</div>
+      </div>
     </div>
   );
 }
